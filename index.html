@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Mock Interviewer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Smart Mock Interviewer</h1><button id="logout" hidden>Log out</button></header>
+<main>
+<p id="msg" role="alert"></p>
+<section id="auth">
+  <h2>Sign in</h2>
+  <input id="name" placeholder="Name"><input id="password" type="password" placeholder="Password (6+ characters)">
+  <button data-auth="login">Log in</button> <button data-auth="register">Register</button>
+</section>
+<section id="setup" hidden>
+  <h2>New interview</h2>
+  <form id="form">
+    <input name="role" placeholder="Job role, e.g. Python Developer" required>
+    <select name="level"><option>easy</option><option>medium</option><option>hard</option></select>
+    <label>Resume (PDF or TXT) <input type="file" name="resume" accept=".pdf,.txt"></label>
+    <button>Start interview</button>
+  </form>
+  <h2>Your progress</h2><ul id="history"></ul>
+</section>
+<section id="interview" hidden>
+  <p id="count"></p><h2 id="question"></h2>
+  <textarea id="answer" rows="7" placeholder="Type your answer or use the microphone"></textarea>
+  <button id="speak">Read question</button> <button id="mic">Start microphone</button> <button id="submit">Submit answer</button>
+</section>
+<section id="report" hidden>
+  <h2 id="total"></h2><div id="details"></div><button id="again">Practise again</button>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
